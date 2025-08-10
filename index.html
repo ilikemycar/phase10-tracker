@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Phase 10 Tracker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    background: #f0f8ff;
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  th, td {
+    border: 1px solid #888;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background-color: #4169e1;
+    color: white;
+  }
+  input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+  }
+  input[type="number"] {
+    width: 60px;
+    text-align: center;
+  }
+  button {
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 16px;
+    background-color: #4169e1;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #314cad;
+  }
+  .phase-cell {
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<h1>Phase 10 Tracker</h1>
+
+<div>
+  <button id="addPlayerBtn">Add Player</button>
+  <button id="resetBtn" style="background-color:#d9534f;">Reset Game</button>
+</div>
+
+<table id="scoreTable">
+  <thead>
+    <tr>
+      <th>Player</th>
+      <th>Phase</th>
+      <th>Score</th>
+      <th>Notes</th>
+      <th>Remove</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  const tableBody = document.querySelector('#scoreTable tbody');
+  const addPlayerBtn = document.getElementById('addPlayerBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  let players = [];
+
+  function render() {
+    tableBody.innerHTML = '';
+    players.forEach((p, i) => {
+      const row = document.createElement('tr');
+
+      // Player name
+      const nameCell = document.createElement('td');
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.value = p.name;
+      nameInput.placeholder = 'Player Name';
+      nameInput.oninput = (e) => {
+        players[i].name = e.target.value;
+      };
+      nameCell.appendChild(nameInput);
+      row.appendChild(nameCell);
+
+      // Phase number
+      const phaseCell = document.createElement('td');
+      const phaseInput = document.createElement('input');
+      phaseInput.type = 'number';
+      phaseInput.min = 1;
+      phaseInput.max = 10;
+      phaseInput.value = p.phase;
+      phaseInput.oninput = (e) => {
+        let val = parseInt(e.target.value);
+        if (val < 1) val = 1;
+        if (val > 10) val = 10;
+        players[i].phase = val;
+        phaseInput.value = val;
+      };
+      phaseCell.appendChild(phaseInput);
+      phaseCell.className = 'phase-cell';
+      row.appendChild(phaseCell);
+
+      // Score
+      const scoreCell = document.createElement('td');
+      const scoreInput = document.createElement('input');
+      scoreInput.type = 'number';
+      scoreInput.min = 0;
+      scoreInput.value = p.score;
+      scoreInput.oninput = (e) => {
+        let val = parseInt(e.target.value);
+        if (val < 0) val = 0;
+        players[i].score = val;
+        scoreInput.value = val;
+      };
+      scoreCell.appendChild(scoreInput);
+      row.appendChild(scoreCell);
+
+      // Notes
+      const notesCell = document.createElement('td');
+      const notesInput = document.createElement('input');
+      notesInput.type = 'text';
+      notesInput.value = p.notes;
+      notesInput.placeholder = 'Notes (optional)';
+      notesInput.oninput = (e) => {
+        players[i].notes = e.target.value;
+      };
+      notesCell.appendChild(notesInput);
+      row.appendChild(notesCell);
+
+      // Remove button
+      const removeCell = document.createElement('td');
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = 'X';
+      removeBtn.style.backgroundColor = '#d9534f';
+      removeBtn.onclick = () => {
+        players.splice(i, 1);
+        render();
+      };
+      removeCell.appendChild(removeBtn);
+      row.appendChild(removeCell);
+
+      tableBody.appendChild(row);
+    });
+  }
+
+  addPlayerBtn.onclick = () => {
+    players.push({ name: '', phase: 1, score: 0, notes: '' });
+    render();
+  };
+
+  resetBtn.onclick = () => {
+    if (confirm('Are you sure you want to reset the game?')) {
+      players = [];
+      render();
+    }
+  };
+
+  render();
+</script>
+
+</body>
+</html>Add phase 10 tracker
